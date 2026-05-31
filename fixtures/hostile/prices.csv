@@ -1,0 +1,4 @@
+date,symbol,close
+2024-05-01,AAPL,notanumber
+2024-05-02,,100
+bad_line

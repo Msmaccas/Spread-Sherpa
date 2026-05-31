@@ -1,0 +1,16 @@
+{
+  "extends": "../../tsconfig.settings.json",
+  "compilerOptions": {
+    "composite": true,
+    "declaration": true,
+    "rootDir": "src",
+    "outDir": "dist",
+    "typeRoots": ["../../types"]
+  },
+  "references": [
+    { "path": "../core" },
+    { "path": "../data" }
+  ],
+  "include": ["src", "../../types/index.d.ts"],
+  "exclude": ["**/__tests__/**"]
+}

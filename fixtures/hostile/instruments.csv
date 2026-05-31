@@ -1,0 +1,4 @@
+symbol,name,sector,industry,marketCap,qualityScore
+,,Technology,Software,not_a_number,1.2
+TSLA,Tesla Inc.,Consumer Discretionary,Automobiles,-500,0.95
+FB,Meta Platforms,,Communication Services,600000,

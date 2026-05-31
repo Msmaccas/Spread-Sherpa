@@ -1,0 +1,9 @@
+{
+  "cases": [],
+  "memos": [],
+  "warnings": [
+    "ENOENT: no such file or directory, open '/home/oai/share/spreadsherpa/spreadsherpa/fixtures/raw/instruments.csv'",
+    "ENOENT: no such file or directory, open '/home/oai/share/spreadsherpa/spreadsherpa/fixtures/raw/prices.csv'",
+    "ENOENT: no such file or directory, open '/home/oai/share/spreadsherpa/spreadsherpa/fixtures/raw/events.csv'"
+  ]
+}

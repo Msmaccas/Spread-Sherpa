@@ -1,0 +1,62 @@
+#!/bin/bash
+#
+# check-repo-hygiene
+#
+# This script enforces repository hygiene rules by detecting committed
+# artifacts, secrets, compressed files and citation tokens.  It is
+# intended to be run in CI and locally via `npm run hygiene`.  If any
+# violation is found, the script exits with a non‑zero status.
+
+set -euo pipefail
+
+# Helper to print errors in red for better visibility
+function err() {
+  printf '\033[0;31m%s\033[0m\n' "$1"
+}
+
+# Ensure we are at the repository root
+ROOT_DIR=$(git rev-parse --show-toplevel 2>/dev/null || echo ".")
+cd "$ROOT_DIR"
+
+violations=0
+
+# 1. Check for compiled JS/TS artifacts outside allowed dist directories.
+bad_js=$(find spreadsherpa -type f \( -name '*.js' -o -name '*.js.map' -o -name '*.d.ts' \) \
+  ! -path '*/dist/*' ! -path '*/node_modules/*' ! -path '*/scripts/*'  || true)
+if [[ -n "$bad_js" ]]; then
+  err "Found compiled artifacts (.js/.d.ts) outside dist:";
+  echo "$bad_js"
+  violations=1
+fi
+
+# 2. Check for compressed or archive files
+archive_files=$(find . -type f \( -name '*.zip' -o -name '*.tar' -o -name '*.gz' -o -name '*.tgz' \) ! -path './node_modules/*' || true)
+if [[ -n "$archive_files" ]]; then
+  err "Found compressed archive files in repository:";
+  echo "$archive_files"
+  violations=1
+fi
+
+# 3. Check for potential secrets (API keys, tokens) ignoring .env.example
+secret_patterns='(API_KEY|SECRET_KEY|PRIVATE_KEY|PASSWORD|TOKEN)[[:space:]]*='
+secrets=$(grep -R -n -E "$secret_patterns" spreadsherpa 2>/dev/null | grep -v '.env.example' || true)
+if [[ -n "$secrets" ]]; then
+  err "Found potential secrets or credentials:";
+  echo "$secrets"
+  violations=1
+fi
+
+# 4. Check for citation tokens in source files (appearance of †)
+citations=$(grep -R -n '†' spreadsherpa 2>/dev/null || true)
+if [[ -n "$citations" ]]; then
+  err "Found citation tokens in repository. Remove leftover citations:";
+  echo "$citations"
+  violations=1
+fi
+
+if [[ "$violations" -eq 0 ]]; then
+  echo "Repository hygiene check passed."
+else
+  err "Repository hygiene check failed."
+  exit 1
+fi

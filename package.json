@@ -1,0 +1,27 @@
+{
+  "name": "spread-sherpa",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "packages/core",
+    "packages/data",
+    "packages/providers",
+    "packages/workflows",
+    "packages/reports",
+    "packages/server",
+    "packages/worker"
+  ],
+  "scripts": {
+    "build": "npx tsc -b",
+    "test": "node scripts/run-tests.js",
+    "smoke": "node scripts/smoke.js",
+    "start": "node packages/server/dist/index.js",
+    "worker": "node packages/worker/dist/index.js",
+    "hygiene": "bash scripts/check-repo-hygiene"
+  },
+  "dependencies": {
+    
+  },
+  "devDependencies": {},
+  "jest": {}
+}

@@ -1,0 +1,12 @@
+version: '3.8'
+services:
+  spreadsherpa:
+    build: .
+    ports:
+      - "3099:3099"
+    environment:
+      - PORT=3099
+      - DATA_DIR=fixtures/raw
+    volumes:
+      - .:/app
+    restart: unless-stopped

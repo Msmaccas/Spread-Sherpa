@@ -1,0 +1,11 @@
+{
+  "name": "@spreadsherpa/providers",
+  "version": "0.0.1",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "private": true,
+  "dependencies": {
+    "@spreadsherpa/core": "0.0.1",
+    "@spreadsherpa/data": "0.0.1"
+  }
+}

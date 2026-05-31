@@ -1,0 +1,10 @@
+symbol,name,sector,industry,marketCap,qualityScore
+AAPL,Apple Inc.,Technology,Consumer Electronics,2000000,0.95
+MSFT,Microsoft Corporation,Technology,Consumer Electronics,1800000,0.9
+GOOG,Alphabet Inc.,Technology,Consumer Electronics,1500000,0.85
+AMZN,Amazon.com Inc.,Consumer Discretionary,Internet Retail,1600000,0.88
+WMT,Walmart Inc.,Consumer Staples,Food & Staples Retailing,400000,0.8
+JPM,JPMorgan Chase & Co.,Financials,Banks,400000,0.75
+BAC,Bank of America Corporation,Financials,Banks,300000,0.7
+BIO1,BioOne Therapeutics,Health Care,Biotechnology,50000,0.6
+BIO2,BioTwo Pharma,Health Care,Biotechnology,55000,0.55
